@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anuj Food Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:#f5f5f5;}
+
+/* Splash Screen */
+#splash{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:#e23744;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    font-weight:bold;
+    z-index:9999;
+    animation:fadeOut 3s forwards;
+}
+@keyframes fadeOut{
+    0%{opacity:1;}
+    70%{opacity:1;}
+    100%{opacity:0;visibility:hidden;}
+}
+
+/* Header */
+header{
+    background:white;
+    padding:10px 12px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+.header-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.header-top img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+.header-top h1{
+    font-size:20px;
+    color:#e23744;
+    font-weight:bold;
+}
+
+/* Search bar */
+.search-box{
+    margin-top:8px;
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    font-size:15px;
+}
+
+/* Food Cards */
+.container{padding:12px;}
+.card{
+    background:white;
+    border-radius:12px;
+    display:flex;
+    margin-bottom:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+.card img{
+    width:110px;
+    height:110px;
+    object-fit:cover;
+}
+.card-info{
+    flex:1;
+    padding:10px;
+}
+.card-info h3{font-size:18px;margin-bottom:4px;}
+.card-info p{color:#2ecc71;font-weight:bold;}
+
+/* Quantity */
+.qty{
+    display:flex;
+    align-items:center;
+    margin-top:6px;
+}
+.qty button{
+    width:28px;height:28px;
+    border:none;
+    background:#e23744;
+    color:white;
+    font-size:18px;
+    border-radius:4px;
+}
+.qty span{margin:0 10px;font-size:16px;}
+
+/* Add Button */
+.add-btn{
+    margin-top:6px;
+    padding:6px 12px;
+    border:none;
+    background:#0f9d58;
+    color:white;
+    border-radius:5px;
+}
+
+/* Order Now Button */
+#orderNow{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#25D366;
+    color:white;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div id="splash">Anuj Food Hub</div>
+
+<header>
+    <div class="header-top">
+        <img src="https://i.postimg.cc/661dfhLd/1768564758479.png" alt="Logo">
+        <h1>Anuj Food Hub</h1>
+    </div>
+    <input type="text" id="search" class="search-box" placeholder="Search for food..." onkeyup="searchFood()">
+</header>
+
+<div class="container" id="foodList">
+
+<!-- Paneer Rice -->
+<div class="card" data-name="paneer rice">
+<img src="https://i.postimg.cc/HkR4WkRV/Paneer-Tikka-Masala-Rice-4-360x480.jpg">
+<div class="card-info">
+<h3>Paneer Rice</h3>
+<p>₹349</p>
+<div class="qty">
+<button onclick="changeQty(0,-1)">-</button>
+<span id="qty0">0</span>
+<button onclick="changeQty(0,1)">+</button>
+</div>
+<button class="add-btn" onclick="addItem('Paneer Rice',349,0)">Add</button>
+</div>
+</div>
+
+<!-- Chicken Rice -->
+<div class="card" data-name="chicken rice">
+<img src="https://i.postimg.cc/FscJbVBK/general-tsos-chicken-with-rice-for-dinner-horizontal-close-up.jpg">
+<div class="card-info">
+<h3>Chicken Rice</h3>
+<p>₹320</p>
+<div class="qty">
+<button onclick="changeQty(1,-1)">-</button>
+<span id="qty1">0</span>
+<button onclick="changeQty(1,1)">+</button>
+</div>
+<button class="add-btn" onclick="addItem('Chicken Rice',320,1)">Add</button>
+</div>
+</div>
+
+<!-- Roti Sabji -->
+<div class="card" data-name="roti sabji">
+<img src="https://i.postimg.cc/xCJdf9wF/aloo-ki-sabzi-recipe.jpg">
+<div class="card-info">
+<h3>Roti Sabji</h3>
+<p>₹20 / Roti</p>
+<div class="qty">
+<button onclick="changeQty(2,-1)">-</button>
+<span id="qty2">0</span>
+<button onclick="changeQty(2,1)">+</button>
+</div>
+<button class="add-btn" onclick="addItem('Roti Sabji',20,2)">Add</button>
+</div>
+</div>
+
+</div>
+
+<button id="orderNow" onclick="orderNow()">Order Now</button>
+
+<script>
+let quantities=[0,0,0];
+let cart=[];
+
+function changeQty(i,val){
+    quantities[i]+=val;
+    if(quantities[i]<0) quantities[i]=0;
+    document.getElementById("qty"+i).innerText=quantities[i];
+}
+
+function addItem(name,price,index){
+    if(quantities[index]==0){
+        alert("Quantity select karo");
+        return;
+    }
+    cart.push({name,price,qty:quantities[index]});
+    document.getElementById("orderNow").style.display="block";
+    alert(name+" added to cart");
+}
+
+function searchFood(){
+    let input=document.getElementById("search").value.toLowerCase();
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(card=>{
+        let name=card.getAttribute("data-name");
+        card.style.display=name.includes(input)?"flex":"none";
+    });
+}
+
+function orderNow(){
+    let msg="Order from Anuj Food Hub:%0A";
+    let total=0;
+    cart.forEach(i=>{
+        msg+=`${i.name} x ${i.qty} = ₹${i.price*i.qty}%0A`;
+        total+=i.price*i.qty;
+    });
+    msg+=`%0ATotal = ₹${total}`;
+
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(pos=>{
+            let lat=pos.coords.latitude;
+            let lon=pos.coords.longitude;
+            msg+=`%0ALocation: https://maps.google.com/?q=${lat},${lon}`;
+            window.open(`https://wa.me/918011939582?text=${msg}`);
+        },()=>{
+            window.open(`https://wa.me/918011939582?text=${msg}`);
+        });
+    }else{
+        window.open(`https://wa.me/918011939582?text=${msg}`);
+    }
+}
+</script>
+
+</body>
+  </html>
